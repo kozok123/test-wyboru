@@ -1,6 +1,7 @@
 package com.example.cos;
 
 import android.os.Bundle;
+import android.view.View;
 import android.widget.Button;
 import android.widget.RadioButton;
 import android.widget.RadioGroup;
@@ -21,6 +22,7 @@ public class MainActivity extends AppCompatActivity {
     private RadioButton[] radioButtons;
     private TextView textView;
     private Button button;
+    private int aktualnepyt;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -43,6 +45,17 @@ public class MainActivity extends AppCompatActivity {
         button = findViewById(R.id.button);
         utwpyt();
         wypelnijWidokPytania(0);
+        button.setOnClickListener(
+                new View.OnClickListener() {
+                    @Override
+                    public void onClick(View view) {
+                        if(aktualnepyt<pytaniesLista.size()-1) {
+                            aktualnepyt++;
+                            wypelnijWidokPytania(aktualnepyt);
+                        }
+                    }
+                }
+        );
     }
         private void wypelnijWidokPytania(int ktorePytanie) {
             pytanie aktualnepyt = pytaniesLista.get(ktorePytanie);
