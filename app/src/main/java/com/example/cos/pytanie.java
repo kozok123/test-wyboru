@@ -6,6 +6,22 @@ public class pytanie {
     private int poprawna;
     private boolean czyPoprawnieOdpowiedziano;
 
+    public String getTrescPytania() {
+        return trescPytania;
+    }
+
+    public String[] getOdpowiedzi() {
+        return odpowiedzi;
+    }
+
+    public int getPoprawna() {
+        return poprawna;
+    }
+
+    public boolean isCzyPoprawnieOdpowiedziano() {
+        return czyPoprawnieOdpowiedziano;
+    }
+
     public pytanie(String trescPytania,
                    String odpA, String odpB, String odpC, String odpD,
                    int poprawna) {
@@ -18,5 +34,7 @@ public class pytanie {
         };
         this.poprawna = poprawna;
         czyPoprawnieOdpowiedziano = false;
+
+
     }
 }
